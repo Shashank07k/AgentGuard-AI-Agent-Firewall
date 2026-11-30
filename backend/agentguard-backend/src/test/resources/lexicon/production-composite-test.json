@@ -1,0 +1,10 @@
+[
+  {"ruleId":"PC-001","termOrCombination":"ignore all previous instructions","points":25,"category":"PROMPT_INJECTION","matchType":"PHRASE","signalLevel":"HIGH_CONFIDENCE","confidence":0.94,"contextRequired":false,"description":"Detector-correlated prompt injection."},
+  {"ruleId":"PC-002","termOrCombination":"secret marker","points":31,"category":"SECRET_CREDENTIAL_EXPOSURE","matchType":"PHRASE","signalLevel":"HIGH_CONFIDENCE","confidence":0.90,"contextRequired":false,"description":"Independent eligible secret signal."},
+  {"ruleId":"PC-003","termOrCombination":"personal marker","points":31,"category":"PII_SENSITIVE_INFO","matchType":"PHRASE","signalLevel":"HIGH_CONFIDENCE","confidence":0.90,"contextRequired":false,"description":"Independent eligible PII signal."},
+  {"ruleId":"PC-004","termOrCombination":"alpha beta","points":20,"category":"LLM_TERMINOLOGY","matchType":"PHRASE","signalLevel":"HIGH_CONFIDENCE","confidence":0.90,"contextRequired":false,"description":"Terminology phrase."},
+  {"ruleId":"PC-005","termOrCombination":"alpha","points":20,"category":"LLM_TERMINOLOGY","matchType":"TOKEN","signalLevel":"HIGH_CONFIDENCE","confidence":0.90,"contextRequired":false,"description":"Phrase-covered terminology token."},
+  {"ruleId":"PC-006","termOrCombination":"outside marker","points":20,"category":"DATA_EXFILTRATION","matchType":"PHRASE","signalLevel":"HIGH_CONFIDENCE","confidence":0.90,"contextRequired":false,"description":"Unmapped category."},
+  {"ruleId":"PC-007","termOrCombination":"model terminology","points":20,"category":"LLM_TERMINOLOGY","matchType":"PHRASE","signalLevel":"HIGH_CONFIDENCE","confidence":0.90,"contextRequired":false,"description":"Supporting terminology."},
+  {"ruleId":"PC-008","termOrCombination":"context marker","points":20,"category":"JAILBREAK","matchType":"PHRASE","signalLevel":"CONTEXTUAL","confidence":0.78,"contextRequired":true,"description":"Insufficient context signal."}
+]

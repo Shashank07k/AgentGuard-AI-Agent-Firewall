@@ -34,6 +34,11 @@ public class PIIDetector implements SecurityDetector {
                     "(?<![A-Z0-9])[A-Z]{5}\\d{4}[A-Z](?![A-Z0-9])",
                     0.90,
                     "PAN-like identifier detected."
+            ),
+            new DetectionRule(
+                    "\\b(?!000|666|9\\d{2})\\d{3}[-\\s]?(?!00)\\d{2}[-\\s]?(?!0000)\\d{4}\\b",
+                    0.90,
+                    "Social Security Number (SSN) detected."
             )
     );
 

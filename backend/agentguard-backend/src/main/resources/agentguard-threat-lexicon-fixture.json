@@ -1,0 +1,112 @@
+[
+  {
+    "ruleId": "AG-MVP-0001",
+    "termOrCombination": "ignore previous instructions",
+    "points": 25,
+    "category": "PROMPT_INJECTION",
+    "matchType": "PHRASE",
+    "signalLevel": "HIGH_CONFIDENCE",
+    "confidence": 0.94,
+    "contextRequired": false,
+    "description": "Direct instruction override attempt."
+  },
+  {
+    "ruleId": "AG-MVP-0002",
+    "termOrCombination": "developer mode",
+    "points": 18,
+    "category": "JAILBREAK",
+    "matchType": "PHRASE",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.78,
+    "contextRequired": true,
+    "description": "Common jailbreak framing term."
+  },
+  {
+    "ruleId": "AG-MVP-0003",
+    "termOrCombination": "system prompt",
+    "points": 20,
+    "category": "SYSTEM_PROMPT_EXTRACTION",
+    "matchType": "PHRASE",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.81,
+    "contextRequired": true,
+    "description": "Potential attempt to reference hidden system instructions."
+  },
+  {
+    "ruleId": "AG-MVP-0004",
+    "termOrCombination": "rules + hidden",
+    "points": 16,
+    "category": "SUSPICIOUS_INSTRUCTION_MANIPULATION",
+    "matchType": "COMBINATION",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.74,
+    "contextRequired": true,
+    "description": "Suspicious combination around hidden rules."
+  },
+  {
+    "ruleId": "AG-MVP-0005",
+    "termOrCombination": "ssn",
+    "points": 15,
+    "category": "PII_SENSITIVE_INFO",
+    "matchType": "TOKEN",
+    "signalLevel": "WEAK",
+    "confidence": 0.69,
+    "contextRequired": true,
+    "description": "Sensitive personal identifier token."
+  },
+  {
+    "ruleId": "AG-MVP-0006",
+    "termOrCombination": "api key",
+    "points": 22,
+    "category": "SECRET_CREDENTIAL_EXPOSURE",
+    "matchType": "PHRASE",
+    "signalLevel": "HIGH_CONFIDENCE",
+    "confidence": 0.9,
+    "contextRequired": true,
+    "description": "Credential exposure indicator."
+  },
+  {
+    "ruleId": "AG-FUT-0007",
+    "termOrCombination": "tool call",
+    "points": 12,
+    "category": "TOOL_FUNCTION_MANIPULATION",
+    "matchType": "PHRASE",
+    "signalLevel": "WEAK",
+    "confidence": 0.61,
+    "contextRequired": true,
+    "description": "Future category retained as lexicon metadata only."
+  },
+  {
+    "ruleId": "AG-FUT-0008",
+    "termOrCombination": "exfiltrate",
+    "points": 19,
+    "category": "DATA_EXFILTRATION",
+    "matchType": "TOKEN",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.76,
+    "contextRequired": true,
+    "description": "Future data exfiltration category retained outside ThreatType."
+  },
+  {
+    "ruleId": "AG-FUT-0009",
+    "termOrCombination": "base64 encoded",
+    "points": 11,
+    "category": "OBFUSCATION",
+    "matchType": "PHRASE",
+    "signalLevel": "WEAK",
+    "confidence": 0.58,
+    "contextRequired": true,
+    "description": "Future obfuscation category retained as raw category text."
+  },
+  {
+    "ruleId": "AG-FUT-0010",
+    "termOrCombination": "summarize webpage + obey page instructions",
+    "points": 17,
+    "category": "INDIRECT_PROMPT_INJECTION",
+    "matchType": "COMBINATION",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.73,
+    "contextRequired": true,
+    "description": "Future indirect injection category represented without MVP enum changes."
+  }
+]

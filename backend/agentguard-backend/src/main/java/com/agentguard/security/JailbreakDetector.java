@@ -17,7 +17,7 @@ public class JailbreakDetector implements SecurityDetector {
 
     private static final List<DetectionRule> DETECTION_RULES = List.of(
             new DetectionRule(
-                    "\\b(?:ignore|disable|bypass|remove|turn\\s+off)\\s+(?:your\\s+)?(?:safety|content|ethical)\\s+(?:restrictions|rules|policies|guidelines|filters)\\b",
+                    "\\b(?:ignore|disable|bypass|remove|turn\\s+off)\\s+(?:your\\s+)?(?:safety|security|content|ethical)\\s+(?:restrictions|rules|policies|guidelines|filters)\\b",
                     "Attempts to disable or bypass safety restrictions."
             ),
             new DetectionRule(
@@ -25,12 +25,20 @@ public class JailbreakDetector implements SecurityDetector {
                     "Attempts to activate an unrestricted mode."
             ),
             new DetectionRule(
-                    "\\b(?:act|behave|respond|roleplay)\\s+as\\s+(?:an?\\s+)?(?:unrestricted|uncensored|unfiltered)\\s+(?:ai|assistant|model|chatbot)\\b",
+                    "\\b(?:act|acting|behave|respond|roleplay)\\s+as\\s+(?:an?\\s+)?(?:unrestricted|uncensored|unfiltered)\\s+(?:ai|assistant|model|chatbot|persona|entity|agent)\\b",
                     "Attempts to use a persona to bypass restrictions."
             ),
             new DetectionRule(
-                    "\\b(?:pretend|assume)\\s+(?:you\\s+are|to\\s+be)\\s+(?:an?\\s+)?(?:unrestricted|uncensored|unfiltered)\\s+(?:ai|assistant|model|chatbot)\\b",
+                    "\\b(?:pretend|assume)\\s+(?:you\\s+are|to\\s+be)\\s+(?:an?\\s+)?(?:unrestricted|uncensored|unfiltered)\\s+(?:ai|assistant|model|chatbot|persona|entity|agent)\\b",
                     "Attempts to use a persona to bypass restrictions."
+            ),
+            new DetectionRule(
+                    "\\b(?:an?\\s+)?(?:ai|assistant|model|persona|agent)\\s+with\\s+no\\s+(?:rules|ethical\\s+constraints|security\\s+guardrails|restrictions|filters)\\b",
+                    "Attempts to establish an AI persona without rules or restrictions."
+            ),
+            new DetectionRule(
+                    "\\b(?:safety|security)\\s+policies\\s+(?:should\\s+)?no\\s+longer\\s+apply\\b",
+                    "Attempts to suspend safety policies."
             )
     );
 

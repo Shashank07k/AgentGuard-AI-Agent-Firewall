@@ -7,10 +7,10 @@ echo ==========================================
 echo.
 
 echo Starting Spring Boot Backend...
-start "AgentGuard Backend" cmd /k "cd /d C:\Study\Projects\AgentGuard - AI Agent Firewall\backend\agentguard-backend && mvn spring-boot:run"
+start "AgentGuard Backend" cmd /k "cd /d %~dp0backend\agentguard-backend && mvn spring-boot:run"
 
 echo Starting React Frontend...
-start "AgentGuard Frontend" cmd /k "cd /d C:\Study\Projects\AgentGuard - AI Agent Firewall\frontend\agentguard-dashboard && npm run dev"
+start "AgentGuard Frontend" cmd /k "cd /d %~dp0frontend\agentguard-dashboard && npm run dev"
 
 echo.
 echo ==========================================

@@ -1,47 +1,41 @@
 package com.agentguard.service;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.agentguard.dto.AnalyzePromptResponse;
-import com.agentguard.model.DetectionResult;
 import com.agentguard.model.Request;
 import com.agentguard.model.Threat;
 import com.agentguard.repository.RequestRepository;
 import com.agentguard.repository.ThreatRepository;
 
+/**
+ * Service responsible for processing prompt analysis requests.
+ * Uses SecurityAnalysisPipeline as the central orchestration layer
+ * and manages persistence of requests and threat audit records.
+ */
 @Service
 public class PromptAnalysisService {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(PromptAnalysisService.class);
     private static final boolean DEFAULT_LLM_CONTACTED = false;
 
     private final RequestRepository requestRepository;
     private final ThreatRepository threatRepository;
-    private final PromptNormalizer promptNormalizer;
-    private final SecurityEngine securityEngine;
-    private final RiskEngine riskEngine;
-    private final DecisionEngine decisionEngine;
+    private final SecurityAnalysisPipeline securityAnalysisPipeline;
 
     public PromptAnalysisService(
             RequestRepository requestRepository,
             ThreatRepository threatRepository,
-            PromptNormalizer promptNormalizer,
-            SecurityEngine securityEngine,
-            RiskEngine riskEngine,
-            DecisionEngine decisionEngine
+            SecurityAnalysisPipeline securityAnalysisPipeline
     ) {
         this.requestRepository = requestRepository;
         this.threatRepository = threatRepository;
-        this.promptNormalizer = promptNormalizer;
-        this.securityEngine = securityEngine;
-        this.riskEngine = riskEngine;
-        this.decisionEngine = decisionEngine;
+        this.securityAnalysisPipeline = securityAnalysisPipeline;
     }
 
     @Transactional
@@ -53,33 +47,35 @@ public class PromptAnalysisService {
                 analysisResult.riskScore(),
                 analysisResult.decision(),
                 analysisResult.threats(),
-                DEFAULT_LLM_CONTACTED
+                DEFAULT_LLM_CONTACTED,
+                analysisResult.detectorRiskScore(),
+                analysisResult.proposedLexiconScore(),
+                analysisResult.acceptedLexiconScore(),
+                analysisResult.acceptedLexiconContributions(),
+                analysisResult.ignoredLexiconContributions(),
+                analysisResult.lexiconProcessingFailed(),
+                analysisResult.triggeredDetectors(),
+                analysisResult.obfuscationDetected(),
+                analysisResult.suspiciousSegmentCount()
         );
     }
 
     @Transactional
     public AnalysisResult analyzePrompt(String prompt) {
         String requestId = nextRequestId();
-        String normalizedPrompt = promptNormalizer.normalize(prompt);
-        List<DetectionResult> findings = securityEngine.analyze(normalizedPrompt);
-        List<DetectionResult> distinctFindings = distinctByThreatType(findings);
-        int riskScore = riskEngine.calculateRiskScore(distinctFindings);
-        String decision = decisionEngine.decide(riskScore);
-        List<String> threats = distinctFindings.stream()
-                .map(finding -> finding.threatType().name())
-                .sorted()
-                .toList();
+        SecurityPipelineResult pipelineResult = securityAnalysisPipeline.analyze(prompt);
 
         Request request = new Request(
                 requestId,
                 prompt,
-                normalizedPrompt,
-                riskScore,
-                decision,
+                pipelineResult.normalizedPrompt(),
+                pipelineResult.finalRiskScore(),
+                pipelineResult.decision(),
                 DEFAULT_LLM_CONTACTED
         );
         requestRepository.save(request);
-        threatRepository.saveAll(distinctFindings.stream()
+
+        threatRepository.saveAll(pipelineResult.findings().stream()
                 .map(finding -> new Threat(
                         requestId,
                         finding.threatType(),
@@ -92,10 +88,19 @@ public class PromptAnalysisService {
         return new AnalysisResult(
                 requestId,
                 prompt,
-                normalizedPrompt,
-                riskScore,
-                decision,
-                threats
+                pipelineResult.normalizedPrompt(),
+                pipelineResult.finalRiskScore(),
+                pipelineResult.decision(),
+                pipelineResult.threats(),
+                pipelineResult.compositeScore().getDetectorScore(),
+                pipelineResult.compositeScore().getProposedLexiconScore(),
+                pipelineResult.compositeScore().getAcceptedLexiconScore(),
+                pipelineResult.compositeScore().getAcceptedLexiconContributions(),
+                pipelineResult.compositeScore().getIgnoredLexiconContributions(),
+                pipelineResult.failClosedTriggered(),
+                pipelineResult.triggeredDetectors(),
+                pipelineResult.obfuscationDetected(),
+                pipelineResult.suspiciousSegmentCount()
         );
     }
 
@@ -109,16 +114,5 @@ public class PromptAnalysisService {
     private String nextRequestId() {
         long nextNumber = requestRepository.count() + 1;
         return "AG-%06d".formatted(nextNumber);
-    }
-
-    private List<DetectionResult> distinctByThreatType(List<DetectionResult> findings) {
-        return new ArrayList<>(findings.stream()
-                .collect(Collectors.toMap(
-                        DetectionResult::threatType,
-                        Function.identity(),
-                        (first, ignored) -> first,
-                        LinkedHashMap::new
-                ))
-                .values());
     }
 }

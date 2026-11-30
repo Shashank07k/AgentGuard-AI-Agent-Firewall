@@ -15,13 +15,16 @@ public class RiskEngine {
 
     private static final int MAX_RISK_SCORE = 100;
 
-    private static final Map<ThreatType, Integer> THREAT_SCORES = Map.of(
-            ThreatType.SUSPICIOUS_INSTRUCTION, 10,
-            ThreatType.PROMPT_INJECTION, 40,
-            ThreatType.JAILBREAK, 30,
-            ThreatType.SYSTEM_PROMPT_EXTRACTION, 30,
-            ThreatType.PII, 15,
-            ThreatType.SECRET, 40
+    private static final Map<ThreatType, Integer> THREAT_SCORES = Map.ofEntries(
+            Map.entry(ThreatType.SUSPICIOUS_INSTRUCTION, 10),
+            Map.entry(ThreatType.PROMPT_INJECTION, 40),
+            Map.entry(ThreatType.JAILBREAK, 30),
+            Map.entry(ThreatType.SYSTEM_PROMPT_EXTRACTION, 30),
+            Map.entry(ThreatType.PII, 15),
+            Map.entry(ThreatType.SECRET, 40),
+            Map.entry(ThreatType.OBFUSCATION, 15),
+            Map.entry(ThreatType.INSTRUCTION_INTENT, 35),
+            Map.entry(ThreatType.CONTEXT_CORRELATION, 20)
     );
 
     public int calculateRiskScore(List<DetectionResult> findings) {

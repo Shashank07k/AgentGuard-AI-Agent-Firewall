@@ -1,7 +1,6 @@
 package com.agentguard.model;
 
 import java.time.Instant;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,111 +12,17 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "requests")
 public class Request {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false, unique = true)
-    private String requestId;
-
-    @Column(nullable = false, columnDefinition = "TEXT")
-    private String originalPrompt;
-
-    @Column(columnDefinition = "TEXT")
-    private String normalizedPrompt;
-
-    @Column(nullable = false)
-    private Integer riskScore;
-
-    @Column(nullable = false)
-    private String decision;
-
-    @Column(nullable = false)
-    private Boolean llmContacted;
-
-    @Column(nullable = false, updatable = false)
-    private Instant createdAt;
-
-    protected Request() {
-    }
-
-    public Request(
-            String requestId,
-            String originalPrompt,
-            String normalizedPrompt,
-            Integer riskScore,
-            String decision,
-            Boolean llmContacted
-    ) {
-        this.requestId = requestId;
-        this.originalPrompt = originalPrompt;
-        this.normalizedPrompt = normalizedPrompt;
-        this.riskScore = riskScore;
-        this.decision = decision;
-        this.llmContacted = llmContacted;
-    }
-
-    @PrePersist
-    void onCreate() {
-        if (createdAt == null) {
-            createdAt = Instant.now();
-        }
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getRequestId() {
-        return requestId;
-    }
-
-    public void setRequestId(String requestId) {
-        this.requestId = requestId;
-    }
-
-    public String getOriginalPrompt() {
-        return originalPrompt;
-    }
-
-    public void setOriginalPrompt(String originalPrompt) {
-        this.originalPrompt = originalPrompt;
-    }
-
-    public String getNormalizedPrompt() {
-        return normalizedPrompt;
-    }
-
-    public void setNormalizedPrompt(String normalizedPrompt) {
-        this.normalizedPrompt = normalizedPrompt;
-    }
-
-    public Integer getRiskScore() {
-        return riskScore;
-    }
-
-    public void setRiskScore(Integer riskScore) {
-        this.riskScore = riskScore;
-    }
-
-    public String getDecision() {
-        return decision;
-    }
-
-    public void setDecision(String decision) {
-        this.decision = decision;
-    }
-
-    public Boolean getLlmContacted() {
-        return llmContacted;
-    }
-
-    public void setLlmContacted(Boolean llmContacted) {
-        this.llmContacted = llmContacted;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Column(nullable = false, unique = true) private String requestId;
+    @Column(nullable = false, columnDefinition = "TEXT") private String originalPrompt;
+    @Column(columnDefinition = "TEXT") private String normalizedPrompt;
+    @Column(nullable = false) private Integer riskScore;
+    @Column(nullable = false) private String decision;
+    @Column private String automatedDecision;
+    @Column(nullable = false) private Boolean llmContacted;
+    @Column(nullable = false, updatable = false) private Instant createdAt;
+    protected Request() { }
+    public Request(String requestId, String originalPrompt, String normalizedPrompt, Integer riskScore, String decision, Boolean llmContacted) { this.requestId=requestId; this.originalPrompt=originalPrompt; this.normalizedPrompt=normalizedPrompt; this.riskScore=riskScore; this.decision=decision; this.automatedDecision=decision; this.llmContacted=llmContacted; }
+    @PrePersist void onCreate() { if (createdAt == null) createdAt = Instant.now(); }
+    public Long getId(){return id;} public String getRequestId(){return requestId;} public void setRequestId(String value){requestId=value;} public String getOriginalPrompt(){return originalPrompt;} public void setOriginalPrompt(String value){originalPrompt=value;} public String getNormalizedPrompt(){return normalizedPrompt;} public void setNormalizedPrompt(String value){normalizedPrompt=value;} public Integer getRiskScore(){return riskScore;} public void setRiskScore(Integer value){riskScore=value;} public String getDecision(){return decision;} public void setDecision(String value){decision=value;} public String getAutomatedDecision(){return automatedDecision == null ? decision : automatedDecision;} public void setAutomatedDecision(String value){automatedDecision=value;} public Boolean getLlmContacted(){return llmContacted;} public void setLlmContacted(Boolean value){llmContacted=value;} public Instant getCreatedAt(){return createdAt;}
 }

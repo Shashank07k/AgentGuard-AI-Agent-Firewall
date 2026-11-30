@@ -97,6 +97,7 @@ public class RequestAuditService {
                 hasSensitiveThreat ? REDACTED_PROMPT : request.getNormalizedPrompt(),
                 request.getRiskScore(),
                 request.getDecision(),
+                request.getAutomatedDecision(),
                 request.getLlmContacted(),
                 request.getCreatedAt(),
                 threatResponses,

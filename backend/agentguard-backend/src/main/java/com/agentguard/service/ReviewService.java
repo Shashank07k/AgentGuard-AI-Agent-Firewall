@@ -63,6 +63,7 @@ public class ReviewService {
         }
 
         Request request = findRequest(requestId);
+        request.setDecision(decision);
         review.setDecision(decision);
         review.setReviewer(decisionRequest.getReviewer());
         review.setReason(decisionRequest.getReason());
@@ -71,13 +72,14 @@ public class ReviewService {
         if ("ALLOW".equals(decision)) {
             String response = demoAgent.respond(request.getOriginalPrompt());
             request.setLlmContacted(true);
-            return new ReviewDecisionResponse(requestId, request.getRiskScore(), decision, true, response);
+            return new ReviewDecisionResponse(requestId, request.getRiskScore(), decision, request.getAutomatedDecision(), true, response);
         }
 
         return new ReviewDecisionResponse(
                 requestId,
                 request.getRiskScore(),
                 decision,
+                request.getAutomatedDecision(),
                 false,
                 "This request has been blocked by human review."
         );

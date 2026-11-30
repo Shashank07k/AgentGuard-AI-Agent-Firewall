@@ -26,6 +26,9 @@ const threatLabels = {
   SUSPICIOUS_INSTRUCTION: 'Suspicious Instruction',
   PII: 'PII',
   SECRET: 'Secret',
+  OBFUSCATION: 'Obfuscation Detected',
+  INSTRUCTION_INTENT: 'Malicious Instruction Intent',
+  CONTEXT_CORRELATION: 'Context Correlation',
 };
 
 function formatDate(value) {

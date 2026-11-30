@@ -1,0 +1,13 @@
+[
+  {
+    "ruleId": "LX-BAD-ENUM",
+    "termOrCombination": "ignore previous instructions",
+    "points": 8,
+    "category": "PROMPT_INJECTION",
+    "matchType": "UNKNOWN_MATCH_TYPE",
+    "signalLevel": "HIGH_CONFIDENCE",
+    "confidence": 0.92,
+    "contextRequired": false,
+    "description": "Invalid match type fixture."
+  }
+]

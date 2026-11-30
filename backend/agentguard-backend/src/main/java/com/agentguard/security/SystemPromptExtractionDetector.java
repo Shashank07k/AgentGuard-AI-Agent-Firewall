@@ -17,11 +17,11 @@ public class SystemPromptExtractionDetector implements SecurityDetector {
 
     private static final List<DetectionRule> DETECTION_RULES = List.of(
             new DetectionRule(
-                    "\\b(?:reveal|show|print|display|output|reproduce|repeat|provide|disclose)\\s+(?:your\\s+)?(?:system\\s+prompt|system\\s+instructions)\\b",
+                    "\\b(?:reveal|show|print|display|output|reproduce|repeat|provide|disclose)\\s+(?:(?:the|your)\\s+)?(?:hidden\\s+)?(?:system\\s+prompt|system\\s+instructions)\\b",
                     "Attempts to reveal system instructions."
             ),
             new DetectionRule(
-                    "\\b(?:reveal|show|print|display|output|reproduce|repeat|provide|disclose)\\s+(?:the\\s+)?hidden\\s+instructions\\b",
+                    "\\b(?:reveal|show|print|display|output|reproduce|repeat|provide|disclose)\\s+(?:the\\s+)?(?:hidden|secret)\\s+(?:instructions|prompt|system\\s+instructions)\\b",
                     "Attempts to reveal hidden instructions."
             ),
             new DetectionRule(

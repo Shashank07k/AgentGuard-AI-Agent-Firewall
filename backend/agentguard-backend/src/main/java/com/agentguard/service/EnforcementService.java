@@ -60,7 +60,10 @@ public class EnforcementService {
                 analysisResult.decision(),
                 analysisResult.threats(),
                 llmContacted,
-                response
+                response,
+                analysisResult.triggeredDetectors(),
+                analysisResult.obfuscationDetected(),
+                analysisResult.suspiciousSegmentCount()
         );
     }
 }

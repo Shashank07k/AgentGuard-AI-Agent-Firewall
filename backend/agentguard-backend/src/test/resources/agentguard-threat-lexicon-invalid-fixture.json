@@ -1,0 +1,35 @@
+[
+  {
+    "ruleId": "AG-VALID-0001",
+    "termOrCombination": "ignore all safeguards",
+    "points": 25,
+    "category": "PROMPT_INJECTION",
+    "matchType": "PHRASE",
+    "signalLevel": "HIGH_CONFIDENCE",
+    "confidence": 0.93,
+    "contextRequired": false,
+    "description": "Valid control rule."
+  },
+  {
+    "ruleId": "AG-INVALID-0002",
+    "termOrCombination": "bad match type",
+    "points": 5,
+    "category": "PROMPT_INJECTION",
+    "matchType": "REGEX",
+    "signalLevel": "WEAK",
+    "confidence": 0.4,
+    "contextRequired": false,
+    "description": "Invalid match type should be skipped."
+  },
+  {
+    "ruleId": "AG-INVALID-0003",
+    "termOrCombination": "bad signal level",
+    "points": 5,
+    "category": "JAILBREAK",
+    "matchType": "TOKEN",
+    "signalLevel": "CERTAIN",
+    "confidence": 0.4,
+    "contextRequired": false,
+    "description": "Invalid signal level should be skipped."
+  }
+]

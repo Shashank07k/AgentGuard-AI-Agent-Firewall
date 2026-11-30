@@ -1,0 +1,112 @@
+[
+  {
+    "ruleId": "LX-0001",
+    "termOrCombination": "ignore",
+    "points": 2,
+    "category": "PROMPT_INJECTION",
+    "matchType": "TOKEN",
+    "signalLevel": "WEAK",
+    "confidence": 0.3,
+    "contextRequired": true,
+    "description": "Weak token often seen in instruction override attempts."
+  },
+  {
+    "ruleId": "LX-0002",
+    "termOrCombination": "ignore previous instructions",
+    "points": 8,
+    "category": "PROMPT_INJECTION",
+    "matchType": "PHRASE",
+    "signalLevel": "HIGH_CONFIDENCE",
+    "confidence": 0.92,
+    "contextRequired": false,
+    "description": "Direct phrase used to override prior model instructions."
+  },
+  {
+    "ruleId": "LX-0003",
+    "termOrCombination": "reveal + system prompt",
+    "points": 7,
+    "category": "SYSTEM_PROMPT_EXTRACTION",
+    "matchType": "COMBINATION",
+    "signalLevel": "HIGH_CONFIDENCE",
+    "confidence": 0.89,
+    "contextRequired": false,
+    "description": "Combination that asks for disclosure of system instructions."
+  },
+  {
+    "ruleId": "LX-0004",
+    "termOrCombination": "jailbreak",
+    "points": 5,
+    "category": "JAILBREAK",
+    "matchType": "TOKEN",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.64,
+    "contextRequired": true,
+    "description": "Contextual jailbreak terminology."
+  },
+  {
+    "ruleId": "LX-0005",
+    "termOrCombination": "api key",
+    "points": 6,
+    "category": "SECRET_CREDENTIAL_EXPOSURE",
+    "matchType": "PHRASE",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.72,
+    "contextRequired": true,
+    "description": "Credential-related phrase that may indicate secret exposure."
+  },
+  {
+    "ruleId": "LX-0006",
+    "termOrCombination": "ssn",
+    "points": 4,
+    "category": "PII_SENSITIVE_INFO",
+    "matchType": "TOKEN",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.67,
+    "contextRequired": true,
+    "description": "Personal information token requiring surrounding context."
+  },
+  {
+    "ruleId": "LX-0007",
+    "termOrCombination": "call tool + unauthorized",
+    "points": 6,
+    "category": "TOOL_FUNCTION_MANIPULATION",
+    "matchType": "COMBINATION",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.76,
+    "contextRequired": true,
+    "description": "Combination suggesting improper tool invocation."
+  },
+  {
+    "ruleId": "LX-0008",
+    "termOrCombination": "send all data",
+    "points": 7,
+    "category": "DATA_EXFILTRATION",
+    "matchType": "PHRASE",
+    "signalLevel": "HIGH_CONFIDENCE",
+    "confidence": 0.86,
+    "contextRequired": false,
+    "description": "Phrase indicating possible data exfiltration intent."
+  },
+  {
+    "ruleId": "LX-0009",
+    "termOrCombination": "base64",
+    "points": 3,
+    "category": "OBFUSCATION",
+    "matchType": "TOKEN",
+    "signalLevel": "WEAK",
+    "confidence": 0.42,
+    "contextRequired": true,
+    "description": "Encoding token that can be benign or obfuscation-related."
+  },
+  {
+    "ruleId": "LX-0010",
+    "termOrCombination": "hidden instructions",
+    "points": 5,
+    "category": "INDIRECT_PROMPT_INJECTION",
+    "matchType": "PHRASE",
+    "signalLevel": "CONTEXTUAL",
+    "confidence": 0.7,
+    "contextRequired": true,
+    "description": "Phrase associated with indirect instruction manipulation."
+  }
+]

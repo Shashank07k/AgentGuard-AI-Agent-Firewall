@@ -35,26 +35,45 @@ AI agents can receive prompts containing attempts to override instructions, bypa
 
 ### Request flow
 
-```mermaid
-flowchart TD
-    A[User submits a prompt] --> B[React dashboard]
-    B --> C[Spring Boot REST API]
-    C --> D[Prompt normalization]
-    D --> E[Security detectors]
-    D --> F[JSON threat lexicon matching]
-    E --> G[Combine and evaluate evidence]
-    F --> G
-    G --> H[Composite risk score: 0–100]
-    H --> I{Decision engine}
-    I -->|0–30| J[ALLOW]
-    I -->|31–70| K[REVIEW]
-    I -->|71–100| L[BLOCK]
-    J --> M[Local DemoAgent stub]
-    K --> N[Pending human review]
-    L --> O[Return blocked response]
-    G --> P[(SQLite audit records)]
-    N --> P
-    M --> P
+```text
+User submits a prompt
+        |
+        v
+React dashboard
+        |
+        v
+Spring Boot REST API
+        |
+        v
+Prompt normalization
+        |
+        +---------------------------+
+        |                           |
+        v                           v
+Security detectors       JSON threat lexicon matching
+        |                           |
+        +-------------+-------------+
+                      |
+                      v
+           Combine and evaluate evidence
+                      |
+                      v
+          Composite risk score (0–100)
+                      |
+                      v
+                Decision engine
+             /        |         \
+            v         v          v
+       ALLOW       REVIEW       BLOCK
+          |           |            |
+          v           v            v
+   Local DemoAgent  Pending     Return blocked
+        stub       human review    response
+          |           |            |
+          +-----------+------------+
+                      |
+                      v
+             SQLite audit records
 ```
 
 ### Step-by-step explanation
